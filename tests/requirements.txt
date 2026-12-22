@@ -1,2 +1,0 @@
--r ../skills/block-asset-design/texture/requirements.txt
--r ../skills/block-asset-design/mod-resource-extract/requirements.txt

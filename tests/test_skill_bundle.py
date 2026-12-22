@@ -1,4 +1,4 @@
-"""A copied collection must work without sibling skills or the source checkout."""
+"""Exercise the installed knowledge package without its source checkout."""
 from pathlib import Path
 import re
 import shutil
@@ -6,40 +6,55 @@ import tempfile
 import unittest
 
 
-ROOT = Path(__file__).resolve().parents[1]
-BUNDLE = ROOT / 'skills/block-asset-design'
+SKILLS = Path(__file__).resolve().parents[1] / "skills"
+BUNDLE = SKILLS / "block-asset-design"
 
 
 class SkillBundleTests(unittest.TestCase):
-    def test_collection_references_stay_inside_isolated_install(self) -> None:
+    def test_single_documentation_skill(self):
+        entry = BUNDLE / "SKILL.md"
+        self.assertEqual(list(SKILLS.rglob("SKILL.md")), [entry])
+        header = entry.read_text(encoding="utf-8").split("---", 2)[1]
+        self.assertRegex(header, r"(?m)^name: block-asset-design$")
+        self.assertRegex(header, r"(?m)^description: \S")
+        for path in BUNDLE.rglob("*"):
+            self.assertFalse(path.is_symlink(), path)
+            if path.is_file() and not path.name.startswith("."):
+                self.assertIn(path.suffix, {".md", ".json", ".txt"}, path)
+
+    def test_core_installs_without_styles(self):
         with tempfile.TemporaryDirectory() as directory:
-            installed = Path(directory).resolve() / 'block-asset-design'
-            shutil.copytree(BUNDLE, installed, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-            entry = installed / 'SKILL.md'
-            self.assertTrue(entry.is_file())
-            for document in installed.rglob('*.md'):
-                for target in re.findall(r'\]\(([^)]+)\)', document.read_text(encoding='utf-8')):
-                    if target.startswith(('https://', 'http://', '#')):
-                        continue
-                    resolved = (document.parent / target.split('#', 1)[0]).resolve()
-                    with self.subTest(document=document.relative_to(installed), target=target):
-                        self.assertTrue(resolved.is_relative_to(installed))
-                        self.assertTrue(resolved.is_file(), str(resolved))
+            root = Path(directory).resolve() / BUNDLE.name
+            shutil.copytree(BUNDLE, root, ignore=shutil.ignore_patterns("styles"))
+            self.check_documentation(root, "SKILL.md")
 
-    def test_nested_skills_have_unique_discoverable_names(self) -> None:
-        names: set[str] = set()
-        for document in BUNDLE.rglob('SKILL.md'):
-            content = document.read_text(encoding='utf-8')
-            match = re.search(r'^name: ([a-z0-9-]+)$', content, re.MULTILINE)
-            self.assertIsNotNone(match, str(document))
-            if match is None:
+    def test_each_style_stands_alone(self):
+        for style in (BUNDLE / "styles").glob("*"):
+            if style.name.startswith("."):
                 continue
-            name = match.group(1)
-            self.assertNotIn(name, names)
-            names.add(name)
-        self.assertIn('block-asset-design', names)
-        self.assertIn('game-acceptance', names)
+            with self.subTest(style=style.name):
+                self.assertTrue(style.is_dir(), style)
+                self.check_documentation(style, "style.md")
+
+    def check_documentation(self, root, entry):
+        pending = [root / entry]
+        visited = set()
+        while pending:
+            document = pending.pop()
+            if document in visited:
+                continue
+            visited.add(document)
+            text = document.read_text(encoding="utf-8")
+            for target in re.findall(r"\]\(([^)]+)\)", text):
+                if target.startswith(("https://", "http://", "#")):
+                    continue
+                path = (document.parent / target.split("#", 1)[0]).resolve()
+                self.assertTrue(path.is_relative_to(root), (document, target))
+                self.assertTrue(path.is_file(), (document, target))
+                if path.suffix == ".md":
+                    pending.append(path)
+        self.assertEqual(visited, set(root.rglob("*.md")))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()
