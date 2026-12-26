@@ -1,6 +1,6 @@
 # Block Asset Design
 
-为方块、道具和机械资产提供制作经验与风格参考。安装后只有一个 [`block-asset-design` 技能](skills/block-asset-design/SKILL.md)。它不绑定特定编辑器，不安装脚本，也不需要 Blender MCP、Python 或 Pillow。
+为方块、道具和机械资产提供制作经验与风格参考，涵盖外观、动作、交互和玩家文案。安装后只有一个 [`block-asset-design` 技能](skills/block-asset-design/SKILL.md)。它不绑定特定编辑器，不安装脚本，也不需要 Blender MCP、Python 或 Pillow。
 
 ## 安装
 
@@ -19,8 +19,10 @@ npx skills add syntaxHighlight/block-asset-design --skill block-asset-design
 > 给彩陶灯设计一组能和现有木屋家具搭配的纹样，保留釉色。
 >
 > 帮我分析这台冲压机为什么显得轻飘，正式动画由游戏代码驱动。
+>
+> 这台机器的面板和手册都在解释操作。哪些话可以删，哪些地方应该改控件？
 
-[入口](skills/block-asset-design/SKILL.md)和 `knowledge/` 可以独立使用，涵盖[风格比较](skills/block-asset-design/knowledge/style-matching.md)、Minecraft 显示、机械关系、Blender 常见问题和可选算法。未收录的风格可以直接参考项目作品。
+[入口](skills/block-asset-design/SKILL.md)和 `knowledge/` 可以独立使用，涵盖[风格比较](skills/block-asset-design/knowledge/style-matching.md)、Minecraft 显示、机械关系、[交互与文案](skills/block-asset-design/knowledge/interaction-and-writing.md)、Blender 常见问题和可选算法。未收录的风格可以直接参考项目作品。
 
 ## 可选风格资料
 

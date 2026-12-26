@@ -1,6 +1,6 @@
 ---
 name: block-asset-design
-description: 设计、制作或审阅方块、道具和机械资产，涵盖造型、像素贴图、UV、动作、物品图标与配套 GUI。适合 Minecraft 模组等项目，可参考、融合已有风格或发展原创风格。
+description: 设计、制作或审阅方块、道具和机械资产，涵盖造型、像素贴图、UV、动作、物品图标、配套 GUI、玩家交互和手册文案。适合 Minecraft 模组等项目，可参考、融合已有风格或发展原创风格。
 ---
 
 # 方块与机械资产
@@ -17,6 +17,7 @@ description: 设计、制作或审阅方块、道具和机械资产，涵盖造�
 - [造型与细节](knowledge/form-and-detail.md) · 视觉重心、面板分区、接口安装与建模取舍
 - [Minecraft](knowledge/minecraft.md) · 默认像素尺度、精度诊断、采样、镜像与资源定位
 - [物品图标与 GUI](knowledge/icons-and-gui.md) · 展示视角、实际显示尺寸与槽位状态
+- [交互与文案](knowledge/interaction-and-writing.md) · 操作反馈、提示取舍与手册表达
 - [机械设计](knowledge/mechanical-design.md) · 支承、交接、行程与受力
 - [Blender](knowledge/blender.md) · macOS 后台启动崩溃、求值、材质与数据失效
 - [算法参考](knowledge/algorithms.md) · 跨面绘制、局部修复与几何诊断
